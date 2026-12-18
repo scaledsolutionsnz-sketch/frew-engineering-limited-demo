@@ -70,15 +70,6 @@
     reveals.forEach(function(r){ r.classList.add('in'); });
   }
 
-  /* ---- build email address + gmail compose links (Cloudflare-safe) ---- */
-  document.querySelectorAll('a[data-gmail]').forEach(function(a){
-    var to = a.getAttribute('data-user') + '@' + a.getAttribute('data-domain');
-    a.href = 'https://mail.google.com/mail/?view=cm&fs=1&to=' + encodeURIComponent(to) +
-             '&su=' + (a.getAttribute('data-su') || '') +
-             '&body=' + (a.getAttribute('data-body') || '');
-    a.target = '_blank';
-    a.rel = 'noopener';
-  });
   // render the plain email text where needed
   document.querySelectorAll('[data-email]').forEach(function(el){
     el.textContent = el.getAttribute('data-user') + '@' + el.getAttribute('data-domain');
